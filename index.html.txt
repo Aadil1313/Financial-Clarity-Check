@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Clarity Check — Indian Expats in the UAE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #B8965A;
+    --gold-light: #D4B483;
+    --gold-pale: #F5EDD8;
+    --ink: #1A1612;
+    --ink-mid: #3D3529;
+    --ink-soft: #6B6257;
+    --cream: #FAF6EE;
+    --cream-dark: #F0E8D6;
+    --white: #FFFFFF;
+    --border: rgba(184,150,90,0.22);
+    --border-strong: rgba(184,150,90,0.45);
+    --success-bg: #EAF5F0;
+    --success-border: #2E8B6A;
+    --success-text: #1A5C45;
+    --mid-bg: #FEF8EC;
+    --mid-border: #C98B2A;
+    --mid-text: #7A4F0A;
+    --low-bg: #FBF0EE;
+    --low-border: #C0452A;
+    --low-text: #7A2010;
+    --radius: 4px;
+    --radius-lg: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: var(--ink);
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(184,150,90,0.03) 40px,
+      rgba(184,150,90,0.03) 80px
+    );
+  }
+
+  .header-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .ornament-line {
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+
+  .ornament-line.right {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+
+  .ornament-diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .header-title span {
+    color: var(--gold-light);
+  }
+
+  .header-intro {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.68);
+    max-width: 560px;
+    margin: 0 auto 0.5rem;
+    line-height: 1.8;
+  }
+
+  /* ── WRAPPER ── */
+  .wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* ── CONTACT SECTION ── */
+  .contact-card {
+    background: var(--white);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 2rem 2rem 2.25rem;
+    margin-bottom: 2.25rem;
+    position: relative;
+  }
+
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 2rem;
+    width: 40px; height: 3px;
+    background: var(--gold);
+    border-radius: 0 0 3px 3px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+
+  .field-group {
+    display: grid;
+    gap: 1.1rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 520px) {
+    .field-group { grid-template-columns: 1fr 1fr; }
+    .field-group .full-width { grid-column: 1 / -1; }
+  }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .field input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+  }
+
+  .field input:focus {
+    border-color: var(--gold);
+    background: var(--white);
+  }
+
+  .field input::placeholder { color: rgba(107,98,87,0.5); }
+
+  /* ── QUESTIONNAIRE SECTIONS ── */
+  .q-section {
+    margin-bottom: 1.75rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .q-section-header {
+    padding: 1.4rem 2rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 1.1rem;
+    background: linear-gradient(135deg, var(--ink) 0%, #2C2419 100%);
+  }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 28px;
+    padding-top: 1px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+
+  .section-subtitle {
+    font-size: 12.5px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .q-list {
+    padding: 0.5rem 0;
+  }
+
+  .q-item {
+    padding: 1.2rem 2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 1.1rem;
+    transition: background 0.15s;
+  }
+
+  .q-item:last-child { border-bottom: none; }
+  .q-item:hover { background: var(--gold-pale); }
+
+  .q-num {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    min-width: 22px;
+    padding-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .q-text {
+    flex: 1;
+    font-size: 15px;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    font-weight: 400;
+  }
+
+  .yn-toggle {
+    display: flex;
+    gap: 0;
+    flex-shrink: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 2px;
+  }
+
+  .yn-toggle input { display: none; }
+
+  .yn-toggle label {
+    display: block;
+    padding: 5px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+    color: var(--ink-soft);
+    background: var(--white);
+  }
+
+  .yn-toggle label:first-of-type {
+    border-right: 1px solid var(--border-strong);
+  }
+
+  .yn-toggle input[value="yes"]:checked + label {
+    background: var(--gold);
+    color: var(--white);
+  }
+
+  .yn-toggle input[value="no"]:checked + label {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .yn-toggle label:hover { background: var(--cream-dark); }
+
+  .yn-toggle input:checked + label:hover { opacity: 0.92; }
+
+  /* ── CONSENT ── */
+  .consent-block {
+    background: var(--white);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .consent-block .q-text { font-size: 14.5px; }
+
+  /* ── SCORE ── */
+  .score-panel {
+    display: none;
+    background: var(--white);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    animation: slideUp 0.4s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .score-panel.visible { display: block; }
+
+  .score-header {
+    background: var(--ink);
+    padding: 1.5rem 2rem;
+    text-align: center;
+  }
+
+  .score-header p {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .score-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .score-number .out-of {
+    font-size: 22px;
+    color: var(--gold-light);
+    font-weight: 400;
+  }
+
+  .score-body { padding: 1.75rem 2rem; }
+
+  .score-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .score-badge.strong { background: var(--success-bg); color: var(--success-text); border: 1px solid rgba(46,139,106,0.3); }
+  .score-badge.partial { background: var(--mid-bg); color: var(--mid-text); border: 1px solid rgba(201,139,42,0.3); }
+  .score-badge.low { background: var(--low-bg); color: var(--low-text); border: 1px solid rgba(192,69,42,0.3); }
+
+  .score-interpretation {
+    font-size: 15px;
+    color: var(--ink-mid);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .score-breakdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 500px) {
+    .score-breakdown { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .breakdown-cell {
+    text-align: center;
+    background: var(--gold-pale);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 6px;
+  }
+
+  .breakdown-cell .bc-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+
+  .breakdown-cell .bc-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .cta-block {
+    background: var(--ink);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+  }
+
+  .cta-block p {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+  }
+
+  .cta-block strong { color: var(--gold-light); font-weight: 500; }
+
+  .cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    background: var(--gold);
+    color: var(--white);
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    transition: background 0.2s;
+  }
+
+  .cta-link:hover { background: var(--gold-light); }
+
+  /* ── SUBMIT ── */
+  .submit-area {
+    text-align: center;
+    padding-top: 0.5rem;
+  }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 40px;
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    text-transform: uppercase;
+  }
+
+  .submit-btn:hover { background: var(--ink); }
+  .submit-btn:active { transform: scale(0.98); }
+
+  .submit-note {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .validation-msg {
+    display: none;
+    color: #B33A1E;
+    font-size: 13px;
+    margin-top: 12px;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+  }
+
+  .page-footer span { color: var(--gold); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--ink);
+    height: 3px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar-wrap">
+  <div class="progress-bar-fill" id="progressBar"></div>
+</div>
+
+<header class="page-header">
+  <div class="header-eyebrow">For Indian Expatriates in the UAE</div>
+  <h1 class="header-title">Your Financial <span>Clarity Check</span></h1>
+  <p class="header-intro">
+    16 honest questions to help you see where you stand across India and the UAE.
+    No jargon. No calculations. Just clarity — so you know what needs attention.
+  </p>
+  <div class="header-ornament" style="margin-top:1.75rem;margin-bottom:0;">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line right"></div>
+  </div>
+</header>
+
+<main class="wrapper">
+
+  <!-- Contact Section -->
+  <div class="contact-card">
+    <div class="section-label">Your Details</div>
+    <div class="field-group">
+      <div class="field">
+        <label for="fullName">Full Name *</label>
+        <input type="text" id="fullName" placeholder="Rajesh Sharma" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="mobile">Mobile Number *</label>
+        <input type="tel" id="mobile" placeholder="+971 50 000 0000" autocomplete="tel">
+      </div>
+      <div class="field full-width">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" placeholder="rajesh@example.com" autocomplete="email">
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1: Clarity / Visibility -->
+  <div class="q-section">
+    <div class="q-section-header">
+      <div class="section-num">01</div>
+      <div>
+        <div class="section-title">Clarity &amp; Visibility</div>
+        <div class="section-subtitle">Do you have a clear picture of your finances?</div>
+      </div>
+    </div>
+    <div class="q-list">
+      <div class="q-item">
+        <span class="q-num">Q1</span>
+        <span class="q-text">Do you know exactly how much money you have across all your accounts in both India and the UAE right now?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q1" id="q1y" value="yes"><label for="q1y">YES</label>
+          <input type="radio" name="q1" id="q1n" value="no"><label for="q1n">NO</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-num">Q2</span>
+        <span class="q-text">Are you fully aware of all the money you regularly send or move between the UAE and India each month?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q2" id="q2y" value="yes"><label for="q2y">YES</label>
+          <input type="radio" name="q2" id="q2n" value="no"><label for="q2n">NO</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-num">Q3</span>
+        <span class="q-text">Do you have a clear, written plan for what happens to your finances if you suddenly have to leave the UAE?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q3" id="q3y" value="yes"><label for="q3y">YES</label>
+          <input type="radio" name="q3" id="q3n" value="no"><label for="q3n">NO</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-num">Q4</span>
+        <span class="q-text">Are your family members in India aware of your assets, accounts, and how to access funds in an emergency?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q4" id="q4y" value="yes"><label for="q4y">YES</label>
+          <input type="radio" name="q4" id="q4n" value="no"><label for="q4n">NO</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Investments -->
+  <div class="q-section">
+    <div class="q-section-header">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-title">Investments</div>
+        <div class="section-subtitle">Is your money working for you — here and back home?</div>
+      </div>
+    </div>
+    <div class="q-list">
+      <div class="q-item">
+        <span class="q-num">Q5</span>
+        <span class="q-text">Do you have a clear investment strategy — one you consciously chose, not just something that happened over the years?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q5" id="q5y" value="yes"><label for="q5y">YES</label>
+          <input type="radio" name="q5" id="q5n" value="no"><label for="q5n">NO</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-num">Q6</span>
+        <span class="q-text">Do you know the total current value of everything you have invested — property, mutual funds, stocks, NPS, gold, and savings?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q6" id="q6y" value="yes"><label for="q6y">YES</label>
+          <input type="radio" name="q6" id="q6n" value="no"><label for="q6n">NO</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-num">Q7</span>
+        <span class="q-text">Have you reviewed your investments in India in the last 12 months to check if they still make sense for your situation today?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q7" id="q7y" value="yes"><label for="q7y">YES</label>
+          <input type="radio" name="q7" id="q7n" value="no"><label for="q7n">NO</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-num">Q8</span>
+        <span class="q-text">Are your UAE-based savings actively invested — not just sitting idle in a savings or current account?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q8" id="q8y" value="yes"><label for="q8y">YES</label>
+          <input type="radio" name="q8" id="q8n" value="no"><label for="q8n">NO</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Protection -->
+  <div class="q-section">
+    <div class="q-section-header">
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-title">Protection</div>
+        <div class="section-subtitle">Are the right safeguards in place for you and your family?</div>
+      </div>
+    </div>
+    <div class="q-list">
+      <div class="q-item">
+        <span class="q-num">Q9</span>
+        <span class="q-text">Does your current life insurance cover what your family would actually need if you were no longer around — not just a basic employer policy?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q9" id="q9y" value="yes"><label for="q9y">YES</label>
+          <input type="radio" name="q9" id="q9n" value="no"><label for="q9n">NO</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-num">Q10</span>
+        <span class="q-text">If you had to stop working for six months due to illness or injury, would your family be financially secure without selling assets?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q10" id="q10y" value="yes"><label for="q10y">YES</label>
+          <input type="radio" name="q10" id="q10n" value="no"><label for="q10n">NO</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-num">Q11</span>
+        <span class="q-text">Do your parents or dependants in India have adequate health and medical coverage that you have personally verified?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q11" id="q11y" value="yes"><label for="q11y">YES</label>
+          <input type="radio" name="q11" id="q11n" value="no"><label for="q11n">NO</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-num">Q12</span>
+        <span class="q-text">Have you reviewed your insurance policies in the last two years to confirm they are still relevant to your current life stage and commitments?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q12" id="q12y" value="yes"><label for="q12y">YES</label>
+          <input type="radio" name="q12" id="q12n" value="no"><label for="q12n">NO</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Structure / Planning -->
+  <div class="q-section">
+    <div class="q-section-header">
+      <div class="section-num">04</div>
+      <div>
+        <div class="section-title">Structure &amp; Planning</div>
+        <div class="section-subtitle">Are you building toward the future with intention?</div>
+      </div>
+    </div>
+    <div class="q-list">
+      <div class="q-item">
+        <span class="q-num">Q13</span>
+        <span class="q-text">Do you have a clear retirement plan — including a target, a timeline, and a defined plan to get there?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q13" id="q13y" value="yes"><label for="q13y">YES</label>
+          <input type="radio" name="q13" id="q13n" value="no"><label for="q13n">NO</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-num">Q14</span>
+        <span class="q-text">Have you made a clear decision about where you intend to settle after leaving the UAE — and does your financial planning reflect that?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q14" id="q14y" value="yes"><label for="q14y">YES</label>
+          <input type="radio" name="q14" id="q14n" value="no"><label for="q14n">NO</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-num">Q15</span>
+        <span class="q-text">Have you put in place a valid will or legal document that clearly states how your assets in both India and the UAE should be handled?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q15" id="q15y" value="yes"><label for="q15y">YES</label>
+          <input type="radio" name="q15" id="q15n" value="no"><label for="q15n">NO</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-num">Q16</span>
+        <span class="q-text">Are your children's future goals — education, marriage, or other milestones — financially planned for, beyond just a general intention to save?</span>
+        <div class="yn-toggle">
+          <input type="radio" name="q16" id="q16y" value="yes"><label for="q16y">YES</label>
+          <input type="radio" name="q16" id="q16n" value="no"><label for="q16n">NO</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consent -->
+  <div class="consent-block">
+    <div class="yn-toggle" style="margin-top:3px;">
+      <input type="radio" name="consent" id="cy" value="yes"><label for="cy">YES</label>
+      <input type="radio" name="consent" id="cn" value="no"><label for="cn">NO</label>
+    </div>
+    <p class="q-text" style="font-size:14.5px;">
+      Are you comfortable if I reach out to you to have a short conversation about your financial clarity? There is no obligation — just a 12-minute discussion to see if there is anything useful I can share.
+    </p>
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-area">
+    <button class="submit-btn" id="submitBtn" onclick="calculateScore()">
+      View My Clarity Score
+    </button>
+    <p class="submit-note">Your responses are private and used only for your personal assessment.</p>
+    <p class="validation-msg" id="valMsg">Please answer all 16 questions and fill in your details before continuing.</p>
+  </div>
+
+  <!-- Score Panel -->
+  <div class="score-panel" id="scorePanel">
+    <div class="score-header">
+      <p>Your Financial Clarity Score</p>
+      <div class="score-number">
+        <span id="scoreNum">0</span>
+        <span class="out-of">/ 16</span>
+      </div>
+    </div>
+    <div class="score-body">
+      <div id="scoreBadge" class="score-badge"></div>
+      <p class="score-interpretation" id="scoreInterpretation"></p>
+
+      <div class="score-breakdown">
+        <div class="breakdown-cell">
+          <div class="bc-label">Clarity</div>
+          <div class="bc-score" id="s1score">0/4</div>
+        </div>
+        <div class="breakdown-cell">
+          <div class="bc-label">Investments</div>
+          <div class="bc-score" id="s2score">0/4</div>
+        </div>
+        <div class="breakdown-cell">
+          <div class="bc-label">Protection</div>
+          <div class="bc-score" id="s3score">0/4</div>
+        </div>
+        <div class="breakdown-cell">
+          <div class="bc-label">Planning</div>
+          <div class="bc-score" id="s4score">0/4</div>
+        </div>
+      </div>
+
+      <div class="cta-block" id="ctaBlock" style="display:none;">
+        <p>
+          Based on your responses, a short conversation could add real clarity to your financial picture.
+          I have been advising Indian professionals in the UAE for <strong>over 30 years</strong>, and this
+          12-minute call carries no obligation — only a candid perspective on where things stand.
+        </p>
+        <a href="mailto:aadil.cfp@gmail.com?subject=Financial Clarity Discussion Request" class="cta-link">
+          Request a 12-Minute Clarity Call
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</main> 
+
+<footer class="page-footer">
+  <span>Financial Clarity Check</span> — Designed for Indian Expatriates in the UAE
+</footer>
+
+<script>
+  // ── STEP 1: Paste your Google Apps Script Web App URL here after setup ──
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzyC2xEt3pJGD8pnRM2PMBCCDp_E2fv4BvyrVyQaWyBc_bu6lFkLnvBapbwBn3Sq92waQ/exec';
+
+  const questions = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13','q14','q15','q16'];
+
+  const questionLabels = [
+    'Know exact balances across India & UAE',
+    'Aware of monthly transfers India-UAE',
+    'Written plan if leaving UAE suddenly',
+    'Family in India aware of assets/access',
+    'Conscious investment strategy in place',
+    'Know total current investment value',
+    'Reviewed India investments in last 12 months',
+    'UAE savings actively invested (not idle)',
+    'Life insurance adequate beyond employer',
+    'Family secure if unable to work 6 months',
+    'Parents/dependants in India have health cover',
+    'Reviewed insurance policies in last 2 years',
+    'Clear retirement plan with target & timeline',
+    'Settled-location decision reflected in planning',
+    'Valid will covering India & UAE assets',
+    "Children's future goals financially planned"
+  ];
+
+  function updateProgress() {
+    const answered = questions.filter(q => document.querySelector(`input[name="${q}"]:checked`)).length;
+    document.getElementById('progressBar').style.width = ((answered / 16) * 100) + '%';
+  }
+
+  document.querySelectorAll('.yn-toggle input').forEach(input => {
+    input.addEventListener('change', updateProgress);
+  });
+
+  async function calculateScore() {
+    const name   = document.getElementById('fullName').value.trim();
+    const email  = document.getElementById('email').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const answered = questions.filter(q => document.querySelector(`input[name="${q}"]:checked`)).length;
+
+    if (!name || !email || !mobile || answered < 16) {
+      document.getElementById('valMsg').style.display = 'block';
+      document.getElementById('valMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    document.getElementById('valMsg').style.display = 'none';
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Saving your responses…';
+    btn.disabled = true;
+    btn.style.opacity = '0.6';
+    btn.style.cursor = 'default';
+
+    let total = 0;
+    const sectionScores = [0,0,0,0];
+    const answers = {};
+
+    questions.forEach((q, i) => {
+      const val = document.querySelector(`input[name="${q}"]:checked`)?.value || 'unanswered';
+      answers[q] = val;
+      if (val === 'yes') { total++; sectionScores[Math.floor(i/4)]++; }
+    });
+
+    const consent = document.querySelector('input[name="consent"]:checked')?.value || 'not answered';
+
+    // ── Send to Google Sheet ──
+    const payload = {
+      timestamp: new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dubai' }),
+      name, email, mobile, consent,
+      total_score: total,
+      clarity_score:     sectionScores[0],
+      investments_score: sectionScores[1],
+      protection_score:  sectionScores[2],
+      planning_score:    sectionScores[3],
+      score_band: total >= 13 ? 'Strong (13-16)' : total >= 8 ? 'Partial (8-12)' : 'Needs Attention (0-7)',
+      ...Object.fromEntries(questions.map((q,i) => [questionLabels[i], answers[q]]))
+    };
+
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {
+      // Silent fail — score still shows even if sheet is unreachable
+      console.warn('Sheet submission failed:', e);
+    }
+
+    // ── Show score ──
+    document.getElementById('scoreNum').textContent = total;
+    document.getElementById('s1score').textContent = sectionScores[0] + '/4';
+    document.getElementById('s2score').textContent = sectionScores[1] + '/4';
+    document.getElementById('s3score').textContent = sectionScores[2] + '/4';
+    document.getElementById('s4score').textContent = sectionScores[3] + '/4';
+
+    const badge = document.getElementById('scoreBadge');
+    const interp = document.getElementById('scoreInterpretation');
+    const cta = document.getElementById('ctaBlock');
+    const first = name.split(' ')[0];
+
+    if (total >= 13) {
+      badge.className = 'score-badge strong';
+      badge.textContent = 'Strong Financial Structure';
+      interp.textContent = `Well done, ${first}. Your finances appear to be well-organised and thoughtfully structured across both India and the UAE. There is always room to fine-tune, but you are clearly approaching your financial life with care and intention. A brief check-in could still uncover a few areas worth optimising.`;
+    } else if (total >= 8) {
+      badge.className = 'score-badge partial';
+      badge.textContent = 'Partial Clarity — Needs Alignment';
+      interp.textContent = `${first}, you have a reasonable foundation in place, but there are some clear gaps worth addressing. Partial clarity can sometimes be more risky than no clarity at all — because it gives a false sense of security. A short conversation could help you identify exactly where the misalignment lies and what to do about it.`;
+    } else {
+      badge.className = 'score-badge low';
+      badge.textContent = 'Needs Attention';
+      interp.textContent = `${first}, your responses suggest there are several areas of your financial life that may need immediate attention. This is more common than you might think among busy expat professionals — but leaving these gaps unaddressed can have real consequences. A brief, no-obligation conversation could provide a great deal of clarity and a sense of direction.`;
+    }
+
+    cta.style.display = 'block';
+    btn.textContent = 'Score Submitted';
+
+    const panel = document.getElementById('scorePanel');
+    panel.classList.add('visible');
+    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+</script>
+</body>
+</html>
